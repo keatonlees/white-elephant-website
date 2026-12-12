@@ -1,0 +1,16 @@
+dialog:has(.workshop-form){width:min(1180px,97vw)}
+.workshop-form>label{display:block;max-width:34rem;margin:16px 0}
+.workbenches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.workbench{min-width:0;padding:16px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#fffaf0,#f1ebdc)}
+.workbench h3{text-align:center;margin-bottom:10px}
+.feature-stage{position:relative;height:clamp(300px,31vw,360px);display:grid;place-items:center}
+.feature-stage>.portrait,.feature-stage>.parcel{width:100%;height:100%;max-width:100%;min-height:0}
+.cycle-row{display:flex;align-items:center;gap:4px;font-size:12px;line-height:1.15}
+.feature-stage .cycle-row{position:absolute;inset-inline:0;transform:translateY(-50%);pointer-events:none}
+.cycle-row button{pointer-events:auto;flex:none;width:29px;height:27px;display:grid;place-content:center;padding:0;border-radius:50%;font:24px/1 Georgia,serif;color:var(--pine);background:var(--paper)}
+.cycle-label,.cycle-value{border-radius:4px;padding:3px 4px;background:#fffcf4f5}
+.cycle-label{font-weight:650}.cycle-value{margin-left:auto;color:#564638}
+.color-rows{display:grid;gap:5px;padding-top:10px;border-top:1px solid var(--line)}
+.color-rows .cycle-label,.color-rows .cycle-value{background:none}
+@media(max-width:900px){.workbench{padding-inline:7px}.cycle-row{gap:2px;font-size:11px}}
+@media(max-width:690px){.workbenches{grid-template-columns:minmax(0,1fr)}.feature-stage{height:320px}.workbench{padding:12px}.workshop-form>label{max-width:none}}
