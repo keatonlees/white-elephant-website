@@ -17,4 +17,5 @@
 .draw-order li>span:last-child{display:block;background:var(--paper);border-radius:8px}
 .place{font:bold 15px monospace;color:var(--berry);min-width:2ch}
 @media(max-width:700px){.draw-layout{grid-template-columns:minmax(0,1fr)}}
-.still-draw{display:none}@media(prefers-reduced-motion:reduce){.still-draw{display:inline-block;margin:6px}}
+.reel-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.still-draw{display:none}@media(prefers-reduced-motion:reduce){.still-draw{display:inline-block}}

@@ -52,8 +52,10 @@ export function TurnDraw({game,update}){
  return <div className="draw-layout"><section className="panel"><h2>Holiday turn draw</h2><p className="sub">Spin once to draw the whole party.</p>
  <div className="reel"><div className="eyebrow">{complete?'Draw complete':'Draw '+(drawCount+1)+' / '+order.length}</div>
  <div className="slot-window" style={{'--facet-height':facetHeight+'px'}} aria-hidden="true">{running?<div className="slot-strip" ref={reel} key={drawCount}>{facets.map((p,i)=><div className="slot-facet" key={i} style={{transform:`rotateX(${-i*step}deg) translateZ(${radius}px)`}}>{strip.length===1&&i%2===1?'❄':<NameCard player={p}/>}</div>)}</div>:<div className="slot-stop">{complete?'✦':'❄　❄　❄'}</div>}</div>
+ <div className="reel-actions">
  {complete?<button className="primary" onClick={()=>update(current=>({...current,phase:'play'}))}>Start gift exchange →</button>:<button className="primary" disabled={running} onClick={()=>update(current=>({...current,drawStarted:true,drawMotion:'spin',drawCount:0}))}>{running?'Drawing names…':'Spin the reel'}</button>}
  {!running&&!complete&&<button className="still-draw" onClick={()=>update(current=>({...current,drawStarted:true,drawMotion:'still',drawCount:0}))}>Draw without motion</button>}
+ </div>
  </div></section>
  <section className="panel"><div className="row"><h2>Turn order</h2><span className="count">{drawCount} / {order.length}</span></div>
  {!drawCount&&<p>The first name drawn goes first.</p>}

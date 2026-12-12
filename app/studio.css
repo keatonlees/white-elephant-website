@@ -7,7 +7,7 @@ dialog:has(.workshop-form){width:min(1180px,97vw)}
 .feature-stage>.portrait,.feature-stage>.parcel{width:100%;height:100%;max-width:100%;min-height:0}
 .cycle-row{display:flex;align-items:center;gap:4px;font-size:12px;line-height:1.15}
 .feature-stage .cycle-row{position:absolute;inset-inline:0;transform:translateY(-50%);pointer-events:none}
-.cycle-row button{pointer-events:auto;flex:none;width:29px;height:27px;display:grid;place-content:center;padding:0;border-radius:50%;font:24px/1 Georgia,serif;color:var(--pine);background:var(--paper)}
+.cycle-row button{--button-height:27px;pointer-events:auto;flex:none;width:29px;height:27px;display:grid;place-content:center;padding:0;border-radius:50%;font:24px/1 Georgia,serif;color:var(--pine);background:var(--paper)}
 .cycle-label,.cycle-value{border-radius:4px;padding:3px 4px;background:#fffcf4f5}
 .cycle-label{font-weight:650}.cycle-value{margin-left:auto;color:#564638}
 .color-rows{display:grid;gap:5px;padding-top:10px;border-top:1px solid var(--line)}
