@@ -1,7 +1,7 @@
 import {Gift,Portrait} from './characters'
 import {useRef,useState} from 'react'
 import {downloadPairingPhoto} from './pairing-photo'
-import {restriction} from '../lib/game.mjs'
+import {restriction,undo} from '../lib/game.mjs'
 import './exchange.css'
 
 function Locks({count,limit}){
@@ -11,7 +11,7 @@ function Locks({count,limit}){
 function MovingGift({p,index}){
  return <span className="moving-gift" style={{viewTransitionName:"parcel-"+index}}><Gift p={p}/></span>
 }
-export function Exchange({s,pick,finish}){
+export function Exchange({s,pick,finish,onUndo}){
  const seats=useRef(null)
  const [photoStatus,setPhotoStatus]=useState('idle')
  async function savePhoto(){
@@ -27,7 +27,7 @@ export function Exchange({s,pick,finish}){
  const wrapped=s.players.filter(p=>!s.gifts[p.id].holder)
  const done=s.phase==='done', ready=s.phase==='ready', swapping=s.phase==='swap'
  return <div className="board">
- {!done&&<div className="turnbar" aria-live="polite"><Portrait p={player(s.active)}/><div><div className="eyebrow">{ready?'Exchange complete':swapping?'Final swap':'Turn '+(s.turn+1)+' of '+s.order.length}</div><h2>{ready?'All gifts are open':player(s.active).name+' is picking'}</h2><p>{ready?'See where every gift landed.':swapping?'Swap an unlocked gift or keep the one in hand.':s.blocked?player(s.gifts[s.blocked].holder).name+' stole the gift from '+player(s.active).name+'. Choose again.':'Open from the pile or steal a gift from another player.'}</p></div>{(swapping||ready)&&<button className="primary" onClick={finish}>{ready?'Finish exchange':'Keep gift & finish'}</button>}</div>}
+ {!done&&<div className="turnbar" aria-live="polite"><Portrait p={player(s.active)}/><div><div className="eyebrow">{ready?'Exchange complete':swapping?'Final swap':'Turn '+(s.turn+1)+' of '+s.order.length}</div><h2>{ready?'All gifts are open':swapping?'Final swap':player(s.active).name+'’s turn'}</h2><p>{ready?'See where every gift landed.':swapping?'Swap your unlocked gift with another unlocked gift, or keep it and finish.':s.blocked?'Your gift was stolen. Choose an unopened gift or steal a different unlocked gift.':s.gifts[s.active]?.holder?'Open an unopened gift, or steal an unlocked gift from another player.':'Choose a gift from the wrapped pile.'}</p></div><div className="turn-actions">{Boolean(s.undo?.length)&&<button onClick={onUndo}>Undo last action ({s.undo.length})</button>}{(swapping||ready)&&<button className="primary" onClick={finish}>{ready?'Finish exchange':'Keep gift & finish'}</button>}</div></div>}
  {!done&&wrapped.length>0&&<section className="exchange-section">
    <div className="exchange-heading"><h2>Wrapped pile</h2><span className="count">{wrapped.length} unopened</span></div>
    <div className="exchange-line">{wrapped.map(p=>{

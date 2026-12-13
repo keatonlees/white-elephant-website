@@ -1,6 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,draw,choose,restriction} from '../lib/game.mjs'
+import {fresh,draw,choose,restriction,undo} from '../lib/game.mjs'
+
+test('undo restores multiple actions in reverse order',()=>{
+ const players=['a','b','c'].map(id=>({id}))
+ const start={...draw({...fresh(),players,finalSwap:false},()=>0.99),phase:'play'}
+ const first=choose(start,'b')
+ const second=choose(first,'c')
+ const third=choose(second,'a')
+ assert.equal(third.undo.length,3)
+ assert.deepEqual(undo(third),second)
+ assert.deepEqual(undo(undo(third)),first)
+ assert.deepEqual(undo(undo(undo(third))),start)
+ assert.deepEqual(undo(start),start)
+})
 
 test('every legal route completes for small parties, including steals and final swaps',()=>{
  for(const count of [2,3,4]){
